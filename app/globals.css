@@ -1,26 +1,97 @@
 @import "tailwindcss";
 
-:root {
+/* :root {
   --background: #ffffff;
   --foreground: #171717;
-}
+
+  --primary: var(--color-gray-900);
+  --secondary: var(--color-gray-600);
+  --third: var(--color-neutral-300);
+  --error: var(--color-red-400);
+
+  --form-input: #f3f4f6;
+  --form-input-disabled: var(--bg-neutral-100);
+
+  --form-input-text-bg: var(--color-background);
+  --form-input-text-color: var(--color-gray-600);
+  --form-input-text-border: var(--color-neutral-300);
+  --form-input-text-disabled: var(--text-neutral-400);
+
+  --form-button-submit: var(--color-blue-500);
+  --form-button-submit-hover: var(--color-blue-600);
+  --form-button-submit-disabled: var(--color-blue-300);
+
+  --form-notif-text: var(--color-green-700);
+  --form-notif-border: var(--color-green-300);
+  --form-notif-bg: var(--color-green-50);
+} */
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+
+  --font-sans: var(--font-roboto);
+  --font-mono: var(--font-roboto-mono);
+
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-third: var(--third);
+  --color-error: var(--error);
+
+  --color-form-input: var(--form-input);
+  --color-form-input-disabled: var(--form-input-disabled);
+
+  --color-form-input-text-bg: var(--form-input-text-bg);
+  --color-form-input-text-color: var(--form-input-text-color);
+  --color-form-input-text-border: var(--form-input-text-border);
+  --color-form-input-text-color-disabled: var(--form-input-text-color-disabled);
+
+  --color-form-button-submit: var(--form-button-submit);
+  --color-form-button-submit-hover: var(--form-button-submit-hover);
+  --color-form-button-submit-disabled: var(--form-button-submit-disabled);
+
+  --color-form-notif-text: var(--form-notif-text);
+  --color-form-notif-border: var(--form-notif-border);
+  --color-form-notif-bg: var(--form-notif-bg);
 }
 
-@media (prefers-color-scheme: dark) {
+/* @media (prefers-color-scheme: dark) { */
   :root {
-    --background: #0a0a0a;
+    --background: #000000;
     --foreground: #ededed;
+
+    --primary: #ffffff;
+    --secondary: #98989f;
+    --third: #b0b0b3;
+    --error: var(--color-red-800);
+
+    --form-input-text-bg: #0a0e19;
+    --form-input-text-color: var(--color-neutral-200);
+    --form-input-text-border: var(--color-neutral-800);
+    --form-input-text-color-disabled: #333333;
+
+    --form-button-submit: var(--color-sky-600);
+    --form-button-submit-hover: var(--color-sky-700);
+    --form-button-submit-disabled: var(--color-sky-500);
+
+    --form-notif-bg: #12292c;
+    --form-notif-border: #111828;
+    --form-notif-text: #7bf1a8;
   }
-}
+/* } */
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+}
+
+.form-input-text {
+  @apply w-full px-6 py-3
+    rounded-full
+    bg-form-input-text-bg
+    text-base text-form-input-text-color
+    border border-form-input-text-border focus:border-form-button-submit
+    disabled:bg-form-input-disabled disabled:text-form-input-text-color-disabled disabled:shadow-none
+    shadow-sm;
 }
